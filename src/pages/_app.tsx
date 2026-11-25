@@ -7,7 +7,7 @@ import Lenis from "lenis";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/dist/ScrollTrigger";
 import Nav from "../components/Nav";
-import { GoogleAnalytics } from "@next/third-parties/google";
+import { GoogleAnalytics, GoogleTagManager } from "@next/third-parties/google";
 
 const GA_ID = process.env.NEXT_PUBLIC_GA_ID;
 
@@ -59,7 +59,11 @@ export default function App({ Component, pageProps, router }: AppProps) {
         .page { animation: page-in 0.7s var(--ease-out) both; }
         @keyframes page-in { from { opacity: 0.001; } }
       `}</style>
-      {GA_ID && <GoogleAnalytics gaId={GA_ID} />}
+      {GA_ID?.startsWith("GTM-") ? (
+        <GoogleTagManager gtmId={GA_ID} />
+      ) : (
+        GA_ID && <GoogleAnalytics gaId={GA_ID} />
+      )}
     </div>
   );
 }
